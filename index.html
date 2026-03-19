@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home - Online Job Portal</title>
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <h2>Job Portal</h2>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Jobs</a></li>
+        <li><a href="login.html">Logout</a></li>
+      </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <h1>Find Your Dream Job</h1>
+      <p>Search jobs from top companies</p>
+
+      <!-- <input type="text" placeholder="Search jobs..." />
+      <button>Search</button> -->
+
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search (frontend/backend/testing)"
+      />
+      <button onclick="filterJobs()">Search</button>
+    </section>
+
+    <!-- Jobs -->
+    <section class="jobs">
+      <h2>Available Jobs</h2>
+
+      <div class="job-container">
+        <!-- FRONTEND JOBS -->
+        <div class="job-card frontend">
+          <h3>Frontend Developer</h3>
+          <p>Company: Infosys</p>
+          <p>Location: Pune</p>
+          <button onclick="openPopup()">Apply</button>
+        </div>
+
+        <div class="job-card frontend">
+          <h3>React Developer</h3>
+          <p>Company: Zensar</p>
+          <p>Location: Pune</p>
+          <button onclick="openPopup()">Apply</button>
+        </div>
+
+        <div class="job-card frontend">
+          <h3>UI/UX Designer</h3>
+          <p>Company: Tech Mahindra</p>
+          <p>Location: Pune</p>
+          <button onclick="openPopup()">Apply</button>
+        </div>
+
+        <div class="job-card frontend">
+          <h3>Mobile App Developer</h3>
+          <p>Company: Samsung</p>
+          <p>Location: Noida</p>
+          <button onclick="openPopup()">Apply</button>
+        </div>
+
+        <!-- BACKEND JOBS -->
+        <div class="job-card backend">
+          <h3>Backend Developer</h3>
+          <p>Company: TCS</p>
+          <p>Location: Mumbai</p>
+          <button onclick="openPopup()">Apply</button>
+        </div>
+
+        <div class="job-card backend">
+          <h3>Python Developer</h3>
+          <p>Company: Cognizant</p>
+          <p>Location: Chennai</p>
+          <button onclick="openPopup()">Apply</button>
+        </div>
+
+        <div class="job-card backend">
+          <h3>Java Developer</h3>
+          <p>Company: Capgemini</p>
+          <p>Location: Noida</p>
+          <button onclick="openPopup()">Apply</button>
+        </div>
+
+        <div class="job-card backend">
+          <h3>Cloud Engineer</h3>
+          <p>Company: Oracle</p>
+          <p>Location: Hyderabad</p>
+          <button onclick="openPopup()">Apply</button>
+        </div>
+
+        <div class="job-card backend">
+          <h3>DevOps Engineer</h3>
+          <p>Company: IBM</p>
+          <p>Location: Bangalore</p>
+          <button onclick="openPopup()">Apply</button>
+        </div>
+
+        <!-- TESTING JOBS -->
+        <div class="job-card testing">
+          <h3>QA Tester</h3>
+          <p>Company: L&T Infotech</p>
+          <p>Location: Mumbai</p>
+          <button onclick="openPopup()">Apply</button>
+        </div>
+
+        <div class="job-card testing">
+          <h3>Software Tester</h3>
+          <p>Company: Wipro</p>
+          <p>Location: Bangalore</p>
+          <button onclick="openPopup()">Apply</button>
+        </div>
+
+        <div class="job-card testing">
+          <h3>Automation Tester</h3>
+          <p>Company: HCL</p>
+          <p>Location: Hyderabad</p>
+          <button onclick="openPopup()">Apply</button>
+        </div>
+
+        <!-- MIXED / GENERAL (you can classify them if needed) -->
+        <div class="job-card backend">
+          <h3>Full Stack Developer</h3>
+          <p>Company: Wipro</p>
+          <p>Location: Bangalore</p>
+          <button onclick="openPopup()">Apply</button>
+        </div>
+
+        <div class="job-card backend">
+          <h3>Software Engineer</h3>
+          <p>Company: HCL</p>
+          <p>Location: Hyderabad</p>
+          <button onclick="openPopup()">Apply</button>
+        </div>
+
+        <div class="job-card backend">
+          <h3>Data Analyst</h3>
+          <p>Company: Accenture</p>
+          <p>Location: Gurgaon</p>
+          <button onclick="openPopup()">Apply</button>
+        </div>
+
+        <div class="job-card backend">
+          <h3>AI Engineer</h3>
+          <p>Company: Google</p>
+          <p>Location: Bangalore</p>
+          <button onclick="openPopup()">Apply</button>
+        </div>
+
+        <div class="job-card testing">
+          <h3>Cyber Security Analyst</h3>
+          <p>Company: Deloitte</p>
+          <p>Location: Pune</p>
+          <button onclick="openPopup()">Apply</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- apply popup -->
+
+    <!-- APPLY POPUP -->
+<div id="applyPopup" class="popup">
+    <div class="popup-content">
+        <span class="close-btn" onclick="closePopup()">&times;</span>
+        <h2>Job Application</h2>
+
+        <form onsubmit="submitForm(event)">
+            <input type="text" placeholder="Enter Your Name" required>
+            <input type="email" placeholder="Enter Your Email" required>
+            <input type="tel" placeholder="Enter Mobile Number" required>
+
+            <input type="number" placeholder="Years of Experience" required>
+            <input type="number" placeholder="Current Salary" required>
+            <input type="number" placeholder="Expected Salary" required>
+
+            <!-- Dropdown -->
+            <select required>
+                <option value="">Select Job Type</option>
+                <option>Full Time</option>
+                <option>Part Time</option>
+                <option>Internship</option>
+            </select>
+
+            <!-- Skills -->
+            <input type="text" placeholder="Enter Skills (e.g. HTML, CSS, JS)" required>
+
+            <button type="submit">Submit Application</button>
+        </form>
+    </div>
+</div>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2026 Online Job Portal</p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
